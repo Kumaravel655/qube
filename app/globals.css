@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --qube-bg: #071224;
+  --qube-bg-soft: #101c34;
+  --qube-surface: #13223e;
+  --qube-surface-soft: #182b4d;
+  --qube-border: #2f4971;
+  --qube-text: #edf3ff;
+  --qube-muted: #9ab0d4;
+  --qube-accent: #ff9d46;
+  --qube-accent-alt: #2ec9c1;
+  --qube-pass: #22c55e;
+  --qube-warn: #f59e0b;
+  --qube-block: #ef4444;
+  --qube-ring: rgb(255 157 70 / 0.45);
+  --qube-shadow: rgb(5 10 24 / 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 14% -8%, rgb(255 157 70 / 0.2), transparent 43%),
+    radial-gradient(circle at 84% 10%, rgb(46 201 193 / 0.2), transparent 47%),
+    linear-gradient(160deg, var(--qube-bg) 10%, var(--qube-bg-soft) 95%);
+  color: var(--qube-text);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  letter-spacing: 0.008em;
+  line-height: 1.45;
+}
+
+body::before,
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+
+body::before {
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: radial-gradient(circle at center, black 24%, transparent 92%);
+}
+
+body::after {
+  top: -160px;
+  right: -180px;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(255 157 70 / 0.26), rgb(255 157 70 / 0));
+  filter: blur(24px);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono), "Consolas", monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  border-radius: 0.8rem;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--qube-ring);
+  outline-offset: 1px;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgb(255 157 70 / 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  background-color: rgb(154 176 212 / 0.4);
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgb(0 0 0 / 0.18);
+}
+
+@layer components {
+  .qube-card {
+    @apply rounded-3xl border shadow-xl shadow-black/20;
+    border-color: var(--qube-border);
+    background-color: rgb(19 34 62 / 0.9);
+  }
+
+  .qube-pill {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs;
+    border-color: var(--qube-border);
+    background-color: rgb(0 0 0 / 0.15);
+    color: var(--qube-muted);
+  }
+
+  .qube-input {
+    @apply w-full rounded-xl border bg-black/20 px-3 py-2.5 text-sm transition;
+    border-color: var(--qube-border);
+  }
+
+  .qube-input::placeholder {
+    color: rgb(154 176 212 / 0.7);
+  }
+
+  .qube-input:focus {
+    outline: none;
+    border-color: var(--qube-accent);
+    box-shadow: 0 0 0 2px rgb(255 157 70 / 0.28);
+  }
+
+  .qube-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition;
+  }
+
+  .qube-btn-accent {
+    @apply qube-btn disabled:cursor-not-allowed disabled:opacity-50;
+    border-color: rgb(255 157 70 / 0.5);
+    background-color: rgb(255 157 70 / 0.15);
+  }
+
+  .qube-btn-accent:hover {
+    background-color: rgb(255 157 70 / 0.25);
+  }
+}
