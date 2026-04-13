@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUBE Report {{ merged_summary.run_id }}</title>
+  <style>
+    body { background: #0a0b0e; color: #e2e4ed; font-family: Arial, sans-serif; margin: 0; padding: 24px; }
+    .card { background: #111318; border: 1px solid #1e2130; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    .PASS { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+    .WARN { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+    .BLOCK { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px; border-bottom: 1px solid #1e2130; text-align: left; }
+    h1, h2, h3 { margin: 0 0 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>QUBE Unified Report</h1>
+    <p>Run: {{ merged_summary.run_id }}</p>
+    <p>Generated: {{ merged_summary.generated_at }}</p>
+    <p>
+      Decision:
+      <span class="badge {{ gate_decision.decision if gate_decision.decision else 'WARN' }}">
+        {{ gate_decision.decision if gate_decision.decision else 'UNKNOWN' }}
+      </span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Summary</h2>
+    <div class="grid">
+      <div>Total findings: {{ merged_summary.totals.findings }}</div>
+      <div>Critical: {{ merged_summary.totals.critical }}</div>
+      <div>High: {{ merged_summary.totals.high }}</div>
+      <div>Medium: {{ merged_summary.totals.medium }}</div>
+      <div>Low: {{ merged_summary.totals.low }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Functional</h2>
+    <table>
+      <thead><tr><th>Title</th><th>Severity</th><th>Stage</th><th>Message</th></tr></thead>
+      <tbody>
+      {% for finding in merged_summary.findings if finding.category == 'functional' %}
+        <tr>
+          <td>{{ finding.title }}</td>
+          <td>{{ finding.severity }}</td>
+          <td>{{ finding.stage }}</td>
+          <td>{{ finding.error_message or '-' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Performance</h2>
+    <table>
+      <thead><tr><th>Stage</th><th>Status</th><th>Metrics</th></tr></thead>
+      <tbody>
+      {% for stage, info in merged_summary.stages.items() if stage in ['k6', 'artillery', 'lighthouse'] %}
+        <tr><td>{{ stage }}</td><td>{{ info.status }}</td><td>{{ info.metrics }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Security</h2>
+    <table>
+      <thead><tr><th>Title</th><th>Severity</th><th>Tool</th><th>CWE</th></tr></thead>
+      <tbody>
+      {% for finding in merged_summary.findings if finding.category == 'security' %}
+        <tr><td>{{ finding.title }}</td><td>{{ finding.severity }}</td><td>{{ finding.stage }}</td><td>{{ finding.cwe or '-' }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>API</h2>
+    <table>
+      <thead><tr><th>Title</th><th>Severity</th><th>Stage</th></tr></thead>
+      <tbody>
+      {% for finding in merged_summary.findings if finding.category == 'api' %}
+        <tr><td>{{ finding.title }}</td><td>{{ finding.severity }}</td><td>{{ finding.stage }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Gate Trace</h2>
+    <ul>
+    {% for reason in gate_decision.reasons or [] %}
+      <li>{{ reason }}</li>
+    {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
